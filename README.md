@@ -1,5 +1,7 @@
 # Corrida Maluca
 
+**Navegação** · [Como jogar](#como-jogar) · [Executar localmente](#executar-localmente) · [Tecnologias](#tecnologias) · [Código e estudo](docs/ENGENHARIA_REVERSA.md)
+
 Jogo de corrida para navegador desenvolvido com HTML5 Canvas, CSS e JavaScript puro, com adaptação Android em desenvolvimento.
 
 ## Como jogar
@@ -68,3 +70,9 @@ validado em aparelhos reais. Não há AAB de lançamento nem publicação na Pla
 ## Validação e manutenção
 
 Para revisar alterações neste projeto, consulte o [guia técnico de validação](docs/GUIA_DE_VALIDACAO.md), com comandos, cenários de regressão e próximos incrementos.
+
+## Código e roteiro de estudo
+
+Como usaria delta time para preservar a mesma velocidade em telas com taxas de quadro diferentes? O [guia de engenharia reversa](docs/ENGENHARIA_REVERSA.md) reúne o mapa dos módulos e uma pergunta técnica baseada no projeto.
+
+Mantido por [João Junior](https://github.com/juniordev830).
