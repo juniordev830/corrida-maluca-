@@ -42,6 +42,7 @@ let speed = 4;
 let baseSpeed = 4;
 let running = false;
 let paused = false;
+let activeSwipe = null;
 let gameOverFlag = false;
 let frame = 0;
 let spawnTimer = 0;
@@ -361,6 +362,7 @@ function loop(timestamp) {
 }
 
 function startGame() {
+  activeSwipe = null;
   resetClock();
   difficulty = selectedDifficulty();
   baseSpeed = DIFFICULTIES[difficulty].baseSpeed;
@@ -406,6 +408,7 @@ function endGame() {
 function togglePause() {
   if (!running || gameOverFlag) return;
   paused = !paused;
+  activeSwipe = null;
   resetClock();
   document.getElementById('difficultyPicker').hidden = paused;
   document.getElementById('overlay').style.display = paused ? 'flex' : 'none';
@@ -467,18 +470,23 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden && running && !paused && !gameOverFlag) togglePause();
 });
 
-let touchStartX = null;
 canvas.addEventListener('touchstart', (e) => {
-  if (e.touches.length !== 1) {
-    touchStartX = null;
-    return;
-  }
-  touchStartX = e.touches[0].clientX;
+  activeSwipe = null;
+  if (!running || paused || gameOverFlag || e.touches.length !== 1) return;
+
+  const { identifier, clientX } = e.touches[0];
+  activeSwipe = { identifier, startX: clientX };
+});
+canvas.addEventListener('touchcancel', () => {
+  activeSwipe = null;
 });
 canvas.addEventListener('touchend', (e) => {
-  if (touchStartX === null) return;
-  const dx = e.changedTouches[0].clientX - touchStartX;
-  touchStartX = null;
+  if (!activeSwipe) return;
+  const touch = Array.from(e.changedTouches).find((ended) => ended.identifier === activeSwipe.identifier);
+  if (!touch) return;
+
+  const dx = touch.clientX - activeSwipe.startX;
+  activeSwipe = null;
   if (!running || paused || gameOverFlag) return;
   if (dx > 30) player.lane = Math.min(LANES - 1, player.lane + 1);
   else if (dx < -30) player.lane = Math.max(0, player.lane - 1);
