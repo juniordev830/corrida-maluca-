@@ -9,7 +9,7 @@ Jogo de corrida para navegador desenvolvido com HTML5 Canvas, CSS e JavaScript p
 - Desvie dos carros adversários mudando de faixa.
 - Colete estrelas para aumentar a pontuação.
 - Tente sobreviver enquanto a velocidade e a dificuldade aumentam.
-- Use as setas ou A/D para mudar de faixa e Espaço para pausar; em telas sensíveis ao toque, use os controles na tela.
+- Use as setas ou A/D para mudar de faixa e Espaço para pausar; em telas sensíveis ao toque, use os controles na tela ou deslize um dedo na pista. Um gesto cancelado ou interrompido pela pausa não muda de faixa.
 
 ## Executar localmente
 

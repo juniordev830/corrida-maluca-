@@ -59,6 +59,7 @@ function createGame(randomValues = [0.5], storage = new Map(), failWrites = fals
     click: id => listeners.get(id + ':click')(),
     change: id => listeners.get(id + ':change')(),
     keydown: event => listeners.get('document:keydown')(event),
+    touch: (type, event) => listeners.get('canvas:' + type)?.(event),
     setHidden(hidden) {
       doc.hidden = hidden;
       listeners.get('document:visibilitychange')();
@@ -189,4 +190,36 @@ test('seletor fica oculto durante a pausa e espaço preserva controles focados',
   click('btnPause');
   assert.equal(game.isPaused(), true);
   assert.equal(element('difficultyPicker').hidden, true);
+});
+
+test('um deslize cancelado não vira comando e um novo gesto continua funcionando', () => {
+  const { game, touch } = createGame();
+  game.startGame();
+  touch('touchstart', { touches: [{ identifier: 1, clientX: 120 }] });
+  touch('touchcancel', { changedTouches: [{ identifier: 1, clientX: 180 }] });
+  touch('touchend', { changedTouches: [{ identifier: 1, clientX: 180 }] });
+  assert.equal(game.getLane(), 1);
+  touch('touchstart', { touches: [{ identifier: 2, clientX: 120 }] });
+  touch('touchend', { changedTouches: [{ identifier: 2, clientX: 180 }] });
+  assert.equal(game.getLane(), 2);
+});
+
+test('só o dedo que iniciou o deslize pode concluí-lo', () => {
+  const { game, touch } = createGame();
+  game.startGame();
+  touch('touchstart', { touches: [{ identifier: 1, clientX: 120 }] });
+  touch('touchend', { changedTouches: [{ identifier: 2, clientX: 180 }] });
+  assert.equal(game.getLane(), 1);
+  touch('touchend', { changedTouches: [{ identifier: 1, clientX: 60 }] });
+  assert.equal(game.getLane(), 0);
+});
+
+test('pausar invalida um deslize que ainda estava em andamento', () => {
+  const { game, touch, click } = createGame();
+  game.startGame();
+  touch('touchstart', { touches: [{ identifier: 1, clientX: 120 }] });
+  click('btnPause');
+  click('startBtn');
+  touch('touchend', { changedTouches: [{ identifier: 1, clientX: 180 }] });
+  assert.equal(game.getLane(), 1);
 });
