@@ -4,6 +4,34 @@
 
 Jogo de corrida para navegador desenvolvido com HTML5 Canvas, CSS e JavaScript puro, com adaptação Android em desenvolvimento.
 
+## Mapa da arquitetura
+
+<!-- mapa-arquitetura: referencia-2026-12-17 -->
+
+Abra [`jogo-corrida.html`](jogo-corrida.html) no navegador. A lógica, a renderização no Canvas e os recordes locais pertencem à versão web; este mapa não apresenta um app Android publicado.
+
+```mermaid
+flowchart TD
+  subgraph MAPA["Fluxo do projeto"]
+    A("Página de jogo<br/>jogo-corrida.html")
+    B("Tela e controles<br/>styles.css")
+    C("Teclado e toque<br/>game.js")
+    D("Loop, movimento e colisões<br/>loop e update em game.js")
+    E("Desenho da corrida<br/>draw em game.js")
+    F("Recorde por dificuldade<br/>localStorage")
+    A -->|"carrega"| B
+    A -->|"inicializa"| C
+    C -->|"controla"| D
+    D -->|"fornece estado para"| E
+    D -->|"salva recorde ao terminar em"| F
+  end
+  classDef card fill:#f1f3ff,stroke:#8b80ad,color:#222440
+  classDef output fill:#e6f4ea,stroke:#82a993,color:#20362b
+  class A,B,C,D,E card
+  class F output
+  style MAPA fill:#e4e8fb,stroke:#9b8cba,color:#232642
+```
+
 ## Como jogar
 
 - Desvie dos carros adversários mudando de faixa.
