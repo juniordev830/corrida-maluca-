@@ -67,3 +67,7 @@ o AAB de lançamento no Android Studio. A publicação exige uma conta
 Play Console e análise do Google, sem garantia de aprovação.
 
 **Não publique chaves de assinatura, senhas ou arquivos .jks/.keystore.**
+
+### Proteção do pacote web existente
+
+O comando `npm run build:web` lê os três arquivos de origem antes de substituir `www/`. Se uma origem estiver ausente ou ilegível, a compilação falha sem apagar o pacote anterior. Uma compilação bem-sucedida remove arquivos obsoletos. Esta verificação não garante recuperação de falhas de disco durante a gravação. O diretório `www/` continua sendo um artefato gerado.

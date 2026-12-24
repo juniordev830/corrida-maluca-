@@ -433,9 +433,9 @@ document.getElementById('startBtn').addEventListener('click', () => {
 document.addEventListener('keydown', (e) => {
   if (e.code === 'Space') {
     const interactive = ['BUTTON', 'SELECT', 'INPUT', 'TEXTAREA'].includes(e.target?.tagName);
-    if (running && !gameOverFlag && !interactive) {
+    if (running && !gameOverFlag && !interactive && !e.altKey && !e.ctrlKey && !e.metaKey) {
       e.preventDefault();
-      togglePause();
+      if (!e.repeat) togglePause();
     }
     return;
   }

@@ -37,7 +37,7 @@ flowchart TD
 - Desvie dos carros adversários mudando de faixa.
 - Colete estrelas para aumentar a pontuação.
 - Tente sobreviver enquanto a velocidade e a dificuldade aumentam.
-- Use as setas ou A/D para mudar de faixa e Espaço para pausar; em telas sensíveis ao toque, use os controles na tela ou deslize um dedo na pista. Um gesto cancelado ou interrompido pela pausa não muda de faixa.
+- Use as setas ou A/D para mudar de faixa e Espaço para pausar; em telas sensíveis ao toque, use os controles na tela ou deslize um dedo na pista. Um gesto cancelado ou interrompido pela pausa não muda de faixa. Segurar Espaço não alterna a pausa repetidamente; solte a tecla e pressione outra vez para continuar. Ocultar a aba pausa a corrida.
 
 ## Executar localmente
 
@@ -49,7 +49,7 @@ Não é necessário instalar dependências.
 Opcionalmente, inicie um servidor local na raiz:
 
 ```bash
-python -m http.server 8000
+python -m http.server 8000 --bind 127.0.0.1
 ```
 
 Acesse `http://localhost:8000/jogo-corrida.html`.
@@ -83,9 +83,7 @@ Projeto experimental em desenvolvimento.
 
 ## Android — primeira etapa
 
-A versão Android está em desenvolvimento na branch `feature/android-corrida-colorida`.
-O jogo continua executável no navegador; a nova fase inclui cones, barreiras
-e buracos, além de um layout mais confortável em celulares.
+O projeto inclui preparação para Android por Capacitor. A versão web já tem cones, barreiras e buracos, além de layout responsivo.
 
 Antes de cada corrida, escolha Tranquilo, Normal ou Desafio. Cada nível guarda
 seu próprio recorde no dispositivo. O recorde anterior permanece no modo Normal.
@@ -96,6 +94,22 @@ O GitHub Actions gera um APK de depuração para testes; ele ainda não foi
 validado em aparelhos reais. Não há AAB de lançamento nem publicação na Play Store.
 
 ## Validação e manutenção
+
+Com Node.js 22+ instalado, valide a versão web sem instalar os pacotes Android:
+
+```bash
+npm run check
+npm test
+npm run build:web
+python -m http.server 8000 --bind 127.0.0.1 --directory www
+```
+
+Abra `http://127.0.0.1:8000/`. O gerador copia os três
+arquivos web para `www/` depois de verificar as origens, evitando substituir
+a versão anterior se algum estiver ausente. Os testes incluem regras do
+jogo, comandos de toque e tempo de simulação. Não substituem o teste do APK
+em aparelho real.
+
 
 Para revisar alterações neste projeto, consulte o [guia técnico de validação](docs/GUIA_DE_VALIDACAO.md), com comandos, cenários de regressão e próximos incrementos.
 
