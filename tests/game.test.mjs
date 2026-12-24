@@ -223,3 +223,17 @@ test('pausar invalida um deslize que ainda estava em andamento', () => {
   touch('touchend', { changedTouches: [{ identifier: 1, clientX: 180 }] });
   assert.equal(game.getLane(), 1);
 });
+
+test('manter Espaço pressionado não alterna pausa repetidamente', () => {
+  const { game, keydown } = createGame();
+  game.startGame();
+  const space = {code: 'Space', target: {tagName: 'BODY'}, preventDefault() {}};
+  keydown({...space, repeat: false});
+  assert.equal(game.isPaused(), true);
+  for (let i = 0; i < 5; i++) keydown({...space, repeat: true});
+  assert.equal(game.isPaused(), true);
+  keydown({...space, repeat: false});
+  assert.equal(game.isPaused(), false);
+  keydown({...space, ctrlKey: true, repeat: false});
+  assert.equal(game.isPaused(), false);
+});
