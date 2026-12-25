@@ -19,7 +19,7 @@ Abrir `http://localhost:8000/jogo-corrida.html`. Também é possível abrir o HT
 5. Reiniciar após perder e verificar se pontuação e velocidade voltam ao estado inicial.
 6. Inspecionar o console do navegador em busca de erros durante uma partida prolongada.
 
-Execute `npm run check`, `npm test` e `npm run build:web`. A suíte verifica 60/144 Hz, colisões, gestos cancelados, foco do teclado, recordes antigos e entradas de recorde inválidas. Para o fluxo em navegador real, instale as dependências com `npm ci`, prepare o ZIP com `python3 scripts/package-web.py corrida.zip`, extraia e sirva os arquivos em `127.0.0.1:42731`. Execute `CHROME_BIN=/caminho/do/chrome node scripts/browser-smoke.cjs`. A CI executa esse teste nas dimensões 320×568, 390×844 e 1280×720.
+Execute `npm run check`, `npm test` e `npm run build:web`. A suíte verifica 60/144 Hz, colisões, gestos cancelados, foco do teclado, recordes antigos e entradas de recorde inválidas. Para o fluxo em navegador real, instale as dependências com `npm ci`, prepare o ZIP com `python3 scripts/package-web.py corrida.zip`, extraia e sirva os arquivos em `127.0.0.1:42731`. Execute `CHROME_BIN=/caminho/do/chrome node scripts/browser-smoke.cjs`. A CI executa esse teste nas dimensões 320×568, 390×844, 844×390 (toque em paisagem, com pista e botões inteiramente visíveis) e 1280×720.
 
 ## Próxima melhoria técnica
 
