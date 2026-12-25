@@ -14,7 +14,7 @@ Abra [`jogo-corrida.html`](jogo-corrida.html) no navegador. A lógica, a renderi
 flowchart TD
   subgraph MAPA["Fluxo do projeto"]
     A("Página de jogo<br/>jogo-corrida.html")
-    B("Tela e controles<br/>styles.css")
+    B("Tela e controles retrato/paisagem<br/>styles.css")
     C("Teclado e toque<br/>game.js")
     D("Loop, movimento e colisões<br/>loop e update em game.js")
     E("Desenho da corrida<br/>draw em game.js")
@@ -37,7 +37,7 @@ flowchart TD
 - Desvie dos carros adversários mudando de faixa.
 - Colete estrelas para aumentar a pontuação.
 - Tente sobreviver enquanto a velocidade e a dificuldade aumentam.
-- Use as setas ou A/D para mudar de faixa e Espaço para pausar; em telas sensíveis ao toque, use os controles na tela ou deslize um dedo na pista. Um gesto cancelado ou interrompido pela pausa não muda de faixa. Segurar Espaço não alterna a pausa repetidamente; solte a tecla e pressione outra vez para continuar. Ocultar a aba pausa a corrida. Ao iniciar ou continuar, o foco volta à pista para que o teclado funcione sem clique extra. O recorde é relido antes da gravação e registros malformados são rejeitados; gravações exatamente simultâneas em abas diferentes não são uma transação.
+- Use as setas ou A/D para mudar de faixa e Espaço para pausar; em telas sensíveis ao toque, use os controles na tela ou deslize um dedo na pista. Um gesto cancelado ou interrompido pela pausa não muda de faixa. Segurar Espaço não alterna a pausa repetidamente; solte a tecla e pressione outra vez para continuar. Ocultar a aba pausa a corrida. Em telas baixas na horizontal, a pista e os controles ficam lado a lado para que os botões não sejam cortados. Ao iniciar ou continuar, o foco volta à pista para que o teclado funcione sem clique extra. O recorde é relido antes da gravação e registros malformados são rejeitados; gravações exatamente simultâneas em abas diferentes não são uma transação.
 
 ## Executar localmente
 
@@ -116,7 +116,7 @@ Para validar uma cópia web privada e reproduzível:
 python3 scripts/package-web.py corrida-maluca-0.1.1.zip
 ```
 
-O pacote contém apenas os três arquivos web, README e SHA256SUMS. Não há dependências de execução na versão navegador e não é necessário instalar Capacitor para jogar. A CI compara duas construções, verifica os hashes e joga a versão extraída em Chromium, com teclado e toque em três tamanhos de tela simulados. O ZIP é somente para validação local: não há licença autoral explícita neste repositório, portanto não distribua comercialmente antes da decisão do proprietário. Não há validação de Android físico nem pacote de lançamento.
+O pacote contém apenas os três arquivos web, README e SHA256SUMS. Não há dependências de execução na versão navegador e não é necessário instalar Capacitor para jogar. A CI compara duas construções, verifica os hashes e joga a versão extraída em Chromium, com teclado e toque em quatro tamanhos de tela simulados, incluindo 844×390 na horizontal. O ZIP é somente para validação local: não há licença autoral explícita neste repositório, portanto não distribua comercialmente antes da decisão do proprietário. Não há validação de Android físico nem pacote de lançamento.
 
 
 Para revisar alterações neste projeto, consulte o [guia técnico de validação](docs/GUIA_DE_VALIDACAO.md), com comandos, cenários de regressão e próximos incrementos.
