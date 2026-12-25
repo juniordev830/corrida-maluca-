@@ -6,14 +6,16 @@ Corrida em pistas no navegador. Em game.js, a geometria de pista e os pontos de 
 
 **Tecnologias identificadas** · JavaScript.
 
-**Revisão de referência** · `8385c96e21c2`.
+**Referência** · Versão experimental 0.1.1.
 
 ## Mapa do código
 
 | Caminho | Papel de leitura | Símbolos selecionados |
 | --- | --- | --- |
-| [game.js](../game.js) | Implementação | `resizeCanvas`, `laneX`, `localStorage_get`, `localStorage_set`, `highScoreKey`, `readHighScore`, `selectedDifficulty`, `spawnObstacle`, `spawnStar` |
+| [game.js](../game.js) | Implementação | `resizeCanvas`, `laneX`, `localStorage_get`, `localStorage_set`, `highScoreKey`, `validRecord`, `readHighScore`, `selectedDifficulty`, `spawnObstacle`, `spawnStar` |
 | [scripts/build-web.mjs](../scripts/build-web.mjs) | Implementação | — |
+| [scripts/package-web.py](../scripts/package-web.py) | Pacote web privado reproduzível | `build` |
+| [scripts/browser-smoke.cjs](../scripts/browser-smoke.cjs) | Teste em navegador real da cópia extraída | — |
 | [jogo-corrida.html](../jogo-corrida.html) | Marcação ou estilos da interface | — |
 | [styles.css](../styles.css) | Marcação ou estilos da interface | — |
 

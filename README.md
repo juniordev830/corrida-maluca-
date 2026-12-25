@@ -2,7 +2,7 @@
 
 **Navegação** · [Como jogar](#como-jogar) · [Executar localmente](#executar-localmente) · [Tecnologias](#tecnologias) · [Código e estudo](docs/ENGENHARIA_REVERSA.md)
 
-Jogo de corrida para navegador desenvolvido com HTML5 Canvas, CSS e JavaScript puro, com adaptação Android em desenvolvimento.
+Versão experimental local 0.1.1: jogo de corrida para navegador desenvolvido com HTML5 Canvas, CSS e JavaScript puro, com adaptação Android em desenvolvimento.
 
 ## Mapa da arquitetura
 
@@ -23,7 +23,7 @@ flowchart TD
     A -->|"inicializa"| C
     C -->|"controla"| D
     D -->|"fornece estado para"| E
-    D -->|"salva recorde ao terminar em"| F
+    D -->|"relê e salva o máximo ao terminar em"| F
   end
   classDef card fill:#f1f3ff,stroke:#8b80ad,color:#222440
   classDef output fill:#e6f4ea,stroke:#82a993,color:#20362b
@@ -37,7 +37,7 @@ flowchart TD
 - Desvie dos carros adversários mudando de faixa.
 - Colete estrelas para aumentar a pontuação.
 - Tente sobreviver enquanto a velocidade e a dificuldade aumentam.
-- Use as setas ou A/D para mudar de faixa e Espaço para pausar; em telas sensíveis ao toque, use os controles na tela ou deslize um dedo na pista. Um gesto cancelado ou interrompido pela pausa não muda de faixa. Segurar Espaço não alterna a pausa repetidamente; solte a tecla e pressione outra vez para continuar. Ocultar a aba pausa a corrida.
+- Use as setas ou A/D para mudar de faixa e Espaço para pausar; em telas sensíveis ao toque, use os controles na tela ou deslize um dedo na pista. Um gesto cancelado ou interrompido pela pausa não muda de faixa. Segurar Espaço não alterna a pausa repetidamente; solte a tecla e pressione outra vez para continuar. Ocultar a aba pausa a corrida. Ao iniciar ou continuar, o foco volta à pista para que o teclado funcione sem clique extra. O recorde é relido antes da gravação e registros malformados são rejeitados; gravações exatamente simultâneas em abas diferentes não são uma transação.
 
 ## Executar localmente
 
@@ -109,6 +109,14 @@ arquivos web para `www/` depois de verificar as origens, evitando substituir
 a versão anterior se algum estiver ausente. Os testes incluem regras do
 jogo, comandos de toque e tempo de simulação. Não substituem o teste do APK
 em aparelho real.
+
+Para validar uma cópia web privada e reproduzível:
+
+```bash
+python3 scripts/package-web.py corrida-maluca-0.1.1.zip
+```
+
+O pacote contém apenas os três arquivos web, README e SHA256SUMS. Não há dependências de execução na versão navegador e não é necessário instalar Capacitor para jogar. A CI compara duas construções, verifica os hashes e joga a versão extraída em Chromium, com teclado e toque em três tamanhos de tela simulados. O ZIP é somente para validação local: não há licença autoral explícita neste repositório, portanto não distribua comercialmente antes da decisão do proprietário. Não há validação de Android físico nem pacote de lançamento.
 
 
 Para revisar alterações neste projeto, consulte o [guia técnico de validação](docs/GUIA_DE_VALIDACAO.md), com comandos, cenários de regressão e próximos incrementos.

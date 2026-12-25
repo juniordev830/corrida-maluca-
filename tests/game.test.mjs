@@ -12,6 +12,7 @@ function createGame(randomValues = [0.5], storage = new Map(), failWrites = fals
     if (!elements.has(id)) {
       elements.set(id, {
         style: {},
+        focus() { this.focused = true; },
         textContent: '',
         value: id === 'difficulty' ? 'normal' : '',
         addEventListener(type, callback) {
@@ -53,7 +54,7 @@ function createGame(randomValues = [0.5], storage = new Map(), failWrites = fals
     requestAnimationFrame() {},
     setTimeout() {}
   };
-  runInNewContext(source + '\nglobalThis.__game = { spawnObstacle, startGame, endGame, update, draw, loop, rectsOverlap, getObstacles: () => obstacles, getLane: () => player.lane, getFrame: () => frame, isPaused: () => paused, getSpeed: () => baseSpeed, setScore: value => { score = value; } };', sandbox);
+  runInNewContext(source + '\nglobalThis.__game = { spawnObstacle, startGame, endGame, update, draw, loop, rectsOverlap, getObstacles: () => obstacles, getLane: () => player.lane, getFrame: () => frame, getHigh: () => highScore, isPaused: () => paused, getSpeed: () => baseSpeed, setScore: value => { score = value; } };', sandbox);
   return {
     game: sandbox.__game,
     click: id => listeners.get(id + ':click')(),
@@ -236,4 +237,36 @@ test('manter Espaço pressionado não alterna pausa repetidamente', () => {
   assert.equal(game.isPaused(), false);
   keydown({...space, ctrlKey: true, repeat: false});
   assert.equal(game.isPaused(), false);
+});
+
+
+test('starting or resuming puts keyboard focus on the track', () => {
+  const { game, click, element } = createGame();
+  click('startBtn');
+  assert.equal(element('canvas').focused, true);
+  click('btnPause');
+  assert.equal(element('startBtn').focused, true);
+  click('startBtn');
+  assert.equal(element('canvas').focused, true);
+});
+
+test('a stale session never lowers a record written by another completed session', () => {
+  const storage = new Map();
+  const first = createGame([0.5], storage);
+  const second = createGame([0.5], storage);
+  first.game.startGame();
+  second.game.startGame();
+  first.game.setScore(150);
+  first.game.endGame();
+  second.game.setScore(50);
+  second.game.endGame();
+  assert.equal(storage.get('corridaMalucaHighScore'), '150');
+  assert.equal(second.element('highScore').textContent, 150);
+});
+
+test('corrupted record values are rejected rather than parsed partially', () => {
+  for (const value of ['42pts', '-1', '4.2', '1e5', 'Infinity', '9007199254740992']) {
+    const { element } = createGame([0.5], new Map([['corridaMalucaHighScore', value]]));
+    assert.equal(element('highScore').textContent, 0, value);
+  }
 });
