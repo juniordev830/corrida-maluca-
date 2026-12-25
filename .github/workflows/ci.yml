@@ -23,12 +23,30 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
+      - run: npm ci --ignore-scripts
       - name: Validar código JavaScript
         run: npm run check
       - name: Executar testes de jogabilidade
         run: npm test
       - name: Gerar pacote web para Android
         run: npm run build:web
+      - name: Validar pacote web reproduzível
+        run: |
+          python3 scripts/package-web.py "$RUNNER_TEMP/first.zip"
+          npm run build:web
+          python3 scripts/package-web.py "$RUNNER_TEMP/second.zip"
+          cmp "$RUNNER_TEMP/first.zip" "$RUNNER_TEMP/second.zip"
+          python3 -m zipfile -t "$RUNNER_TEMP/first.zip"
+          python3 -m zipfile -e "$RUNNER_TEMP/first.zip" "$RUNNER_TEMP/corrida"
+          (cd "$RUNNER_TEMP/corrida" && sha256sum -c SHA256SUMS)
+      - name: Testar pacote em Chromium
+        run: |
+          export CHROME_BIN="$(command -v google-chrome)"
+          python3 -m http.server 42731 --bind 127.0.0.1 --directory "$RUNNER_TEMP/corrida" &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for i in 1 2 3 4 5; do curl --fail --silent http://127.0.0.1:42731/ >/dev/null && break; sleep 1; done
+          node scripts/browser-smoke.cjs
 
   android-debug:
     runs-on: ubuntu-latest
@@ -47,7 +65,7 @@ jobs:
       - name: Instalar SDK Android
         run: ${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager "platforms;android-36" "build-tools;36.0.0"
       - name: Instalar dependências
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Gerar projeto Android
         run: npm run android:add
       - name: Compilar APK de teste

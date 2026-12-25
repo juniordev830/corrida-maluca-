@@ -50,9 +50,9 @@ let starTimer = 0;
 
 // Mantém o jogo funcional mesmo quando o navegador bloqueia o armazenamento.
 function localStorage_get(key) {
-  if (Object.prototype.hasOwnProperty.call(memoryStore, key)) return memoryStore[key];
-  try { return window.localStorage.getItem(key) ?? 0; }
-  catch { return 0; }
+  const remembered = validRecord(memoryStore[key]);
+  try { return Math.max(remembered, validRecord(window.localStorage.getItem(key))); }
+  catch { return remembered; }
 }
 function localStorage_set(key, val) {
   memoryStore[key] = val;
@@ -63,9 +63,13 @@ function highScoreKey(mode) {
   // O recorde já salvo antes dos níveis permanece associado ao modo normal.
   return mode === 'normal' ? 'corridaMalucaHighScore' : 'corridaMalucaHighScore:' + mode;
 }
-function readHighScore(mode) {
-  const value = Number.parseInt(localStorage_get(highScoreKey(mode)), 10);
+function validRecord(raw) {
+  if (typeof raw !== 'number' && (typeof raw !== 'string' || !/^\d+$/.test(raw))) return 0;
+  const value = Number(raw);
   return Number.isSafeInteger(value) && value >= 0 ? value : 0;
+}
+function readHighScore(mode) {
+  return localStorage_get(highScoreKey(mode));
 }
 function selectedDifficulty() {
   const selected = document.getElementById('difficulty').value;
@@ -384,6 +388,7 @@ function startGame() {
   running = true;
   document.getElementById('overlay').style.display = 'none';
   document.getElementById('score').textContent = 0;
+  canvas.focus();
 }
 
 function endGame() {
@@ -391,17 +396,22 @@ function endGame() {
   gameOverFlag = true;
   spawnParticles(player.x + player.w / 2, player.y + player.h / 2, '#ff6b6b');
   const finalScore = Math.floor(score);
+  // Re-read persisted records so a tab with an older snapshot cannot erase
+  // a record already completed in a different tab. Storage is not transactional.
+  highScore = Math.max(highScore, readHighScore(difficulty));
   if (finalScore > highScore) {
     highScore = finalScore;
     localStorage_set(highScoreKey(difficulty), highScore);
-    document.getElementById('highScore').textContent = highScore;
   }
+  document.getElementById('highScore').textContent = highScore;
+  document.getElementById('score').textContent = finalScore;
   setTimeout(() => {
     document.getElementById('overlayTitle').textContent = 'Bateu! 💥';
     document.getElementById('overlayText').textContent = 'Pontuação final: ' + finalScore + '. Toque em jogar de novo para tentar bater o recorde!';
     document.getElementById('startBtn').textContent = 'Jogar de novo';
     document.getElementById('difficultyPicker').hidden = false;
     document.getElementById('overlay').style.display = 'flex';
+    document.getElementById('startBtn').focus();
   }, 400);
 }
 
@@ -416,15 +426,15 @@ function togglePause() {
     document.getElementById('overlayTitle').textContent = 'Pausado';
     document.getElementById('overlayText').textContent = 'Toque em continuar para voltar à corrida.';
     document.getElementById('startBtn').textContent = 'Continuar';
+    document.getElementById('startBtn').focus();
+  } else {
+    canvas.focus();
   }
 }
 
 document.getElementById('startBtn').addEventListener('click', () => {
   if (paused) {
-    paused = false;
-    resetClock();
-    document.getElementById('overlay').style.display = 'none';
-    document.getElementById('startBtn').textContent = 'Continuar';
+    togglePause();
   } else {
     startGame();
   }

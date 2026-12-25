@@ -19,8 +19,8 @@ Abrir `http://localhost:8000/jogo-corrida.html`. Também é possível abrir o HT
 5. Reiniciar após perder e verificar se pontuação e velocidade voltam ao estado inicial.
 6. Inspecionar o console do navegador em busca de erros durante uma partida prolongada.
 
-Executar os testes de `tests/frame-rate.test.js` pelo comando definido em `package.json`.
+Execute `npm run check`, `npm test` e `npm run build:web`. A suíte verifica 60/144 Hz, colisões, gestos cancelados, foco do teclado, recordes antigos e entradas de recorde inválidas. Para o fluxo em navegador real, instale as dependências com `npm ci`, prepare o ZIP com `python3 scripts/package-web.py corrida.zip`, extraia e sirva os arquivos em `127.0.0.1:42731`. Execute `CHROME_BIN=/caminho/do/chrome node scripts/browser-smoke.cjs`. A CI executa esse teste nas dimensões 320×568, 390×844 e 1280×720.
 
 ## Próxima melhoria técnica
 
-Padronizar atualização com delta de tempo, medir a progressão de dificuldade em telas de 60/120 Hz e acrescentar testes de colisão e reinicialização. Antes do Android, validar controle por toque e diferentes proporções de tela.
+A simulação já usa passos fixos de 60 Hz. Restam a validação em aparelho Android físico, a versão de lançamento, a auditoria de distribuição das dependências Android e a resolução dos direitos autorais. A atualização do recorde relê o valor persistido, mas não garante transação simultânea entre abas.
