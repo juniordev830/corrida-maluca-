@@ -15,7 +15,7 @@ flowchart TD
   subgraph MAPA["Fluxo do projeto"]
     A("Página de jogo<br/>jogo-corrida.html")
     B("Tela e controles retrato/paisagem<br/>styles.css")
-    C("Teclado e toque<br/>game.js")
+    C("Teclado, toque e interrupção de foco<br/>game.js")
     D("Loop, movimento e colisões<br/>loop e update em game.js")
     E("Desenho da corrida<br/>draw em game.js")
     F("Recorde por dificuldade<br/>localStorage")
@@ -37,7 +37,7 @@ flowchart TD
 - Desvie dos carros adversários mudando de faixa.
 - Colete estrelas para aumentar a pontuação.
 - Tente sobreviver enquanto a velocidade e a dificuldade aumentam.
-- Use as setas ou A/D para mudar de faixa e Espaço para pausar; em telas sensíveis ao toque, use os controles na tela ou deslize um dedo na pista. Um gesto cancelado ou interrompido pela pausa não muda de faixa. Segurar Espaço não alterna a pausa repetidamente; solte a tecla e pressione outra vez para continuar. Ocultar a aba pausa a corrida. Em telas baixas na horizontal, a pista e os controles ficam lado a lado para que os botões não sejam cortados. Ao iniciar ou continuar, o foco volta à pista para que o teclado funcione sem clique extra. O recorde é relido antes da gravação e registros malformados são rejeitados; gravações exatamente simultâneas em abas diferentes não são uma transação.
+- Use as setas ou A/D para mudar de faixa e Espaço para pausar; em telas sensíveis ao toque, use os controles na tela ou deslize um dedo na pista. Um gesto cancelado ou interrompido pela pausa não muda de faixa. Segurar Espaço não alterna a pausa repetidamente; solte a tecla e pressione outra vez para continuar. Ocultar a aba ou perder o foco da janela pausa a corrida sem avançar a simulação; voltar não retoma automaticamente. Os botões de mudança de faixa ficam inativos durante a pausa e antes/depois da corrida. O controle de pausa anuncia e mostra a ação disponível. Em telas baixas na horizontal, a pista e os controles ficam lado a lado para que os botões não sejam cortados. Ao iniciar ou continuar, o foco volta à pista para que o teclado funcione sem clique extra. O recorde é relido antes da gravação e registros malformados são rejeitados; gravações exatamente simultâneas em abas diferentes não são uma transação.
 
 ## Executar localmente
 

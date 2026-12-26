@@ -12,6 +12,7 @@ function createGame(randomValues = [0.5], storage = new Map(), failWrites = fals
     if (!elements.has(id)) {
       elements.set(id, {
         style: {},
+        setAttribute(name, value) { this[name] = value; },
         focus() { this.focused = true; },
         textContent: '',
         value: id === 'difficulty' ? 'normal' : '',
@@ -43,7 +44,7 @@ function createGame(randomValues = [0.5], storage = new Map(), failWrites = fals
   math.random = () => randomValues[index++ % randomValues.length];
   const sandbox = {
     document: doc,
-    window: { localStorage: {
+    window: { addEventListener(type, callback) { listeners.set("window:" + type, callback); }, localStorage: {
       getItem: key => storage.get(key) ?? null,
       setItem: (key, value) => {
         if (failWrites) throw new Error('storage unavailable');
@@ -60,6 +61,7 @@ function createGame(randomValues = [0.5], storage = new Map(), failWrites = fals
     click: id => listeners.get(id + ':click')(),
     change: id => listeners.get(id + ':change')(),
     keydown: event => listeners.get('document:keydown')(event),
+    blur: () => listeners.get('window:blur')?.(),
     touch: (type, event) => listeners.get('canvas:' + type)?.(event),
     setHidden(hidden) {
       doc.hidden = hidden;
@@ -269,4 +271,49 @@ test('corrupted record values are rejected rather than parsed partially', () => 
     const { element } = createGame([0.5], new Map([['corridaMalucaHighScore', value]]));
     assert.equal(element('highScore').textContent, 0, value);
   }
+});
+
+test('perder foco fora da janela pausa uma única vez e não retoma automaticamente', () => {
+  const { game, click, blur, setHidden, touch } = createGame();
+  blur();
+  assert.equal(game.isPaused(), false);
+  game.startGame();
+  game.loop(0);
+  game.loop(50);
+  const before = game.getFrame();
+  touch('touchstart', { touches: [{ identifier: 1, clientX: 120 }] });
+  blur();
+  assert.equal(game.isPaused(), true);
+  setHidden(true);
+  blur();
+  setHidden(false);
+  assert.equal(game.isPaused(), true);
+  game.loop(20000);
+  assert.equal(game.getFrame(), before);
+  click('startBtn');
+  touch('touchend', { changedTouches: [{ identifier: 1, clientX: 180 }] });
+  assert.equal(game.getLane(), 1);
+  game.loop(30000);
+  game.loop(30017);
+  assert.equal(game.getFrame(), before + 1);
+});
+
+test('botões indicam a disponibilidade e o estado da corrida', () => {
+  const { game, click, element } = createGame();
+  assert.equal(element('btnLeft').disabled, true);
+  assert.equal(element('btnRight').disabled, true);
+  assert.equal(element('btnPause').disabled, true);
+  game.startGame();
+  assert.equal(element('btnLeft').disabled, false);
+  assert.equal(element('btnPause').disabled, false);
+  assert.equal(element('btnPause').textContent, '⏸');
+  click('btnPause');
+  assert.equal(element('btnRight').disabled, true);
+  assert.equal(element('btnPause').disabled, false);
+  assert.equal(element('btnPause').textContent, '▶');
+  click('btnPause');
+  assert.equal(element('btnRight').disabled, false);
+  game.endGame();
+  assert.equal(element('btnPause').disabled, true);
+  assert.equal(element('btnLeft').disabled, true);
 });

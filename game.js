@@ -365,6 +365,18 @@ function loop(timestamp) {
   requestAnimationFrame(loop);
 }
 
+// Keep controls and their accessible names in sync with the simulation.
+function syncControls() {
+  const active = running && !gameOverFlag;
+  document.getElementById('btnLeft').disabled = !active || paused;
+  document.getElementById('btnRight').disabled = !active || paused;
+  const pauseButton = document.getElementById('btnPause');
+  pauseButton.disabled = !active;
+  pauseButton.textContent = paused ? '▶' : '⏸';
+  pauseButton.setAttribute('aria-label', paused ? 'Continuar corrida' : 'Pausar corrida');
+}
+syncControls();
+
 function startGame() {
   activeSwipe = null;
   resetClock();
@@ -386,6 +398,7 @@ function startGame() {
   gameOverFlag = false;
   paused = false;
   running = true;
+  syncControls();
   document.getElementById('overlay').style.display = 'none';
   document.getElementById('score').textContent = 0;
   canvas.focus();
@@ -394,6 +407,7 @@ function startGame() {
 function endGame() {
   running = false;
   gameOverFlag = true;
+  syncControls();
   spawnParticles(player.x + player.w / 2, player.y + player.h / 2, '#ff6b6b');
   const finalScore = Math.floor(score);
   // Re-read persisted records so a tab with an older snapshot cannot erase
@@ -418,6 +432,7 @@ function endGame() {
 function togglePause() {
   if (!running || gameOverFlag) return;
   paused = !paused;
+  syncControls();
   activeSwipe = null;
   resetClock();
   document.getElementById('difficultyPicker').hidden = paused;
@@ -476,9 +491,14 @@ document.getElementById('btnRight').addEventListener('click', () => {
 document.getElementById('btnPause').addEventListener('click', togglePause);
 
 // No celular, preserve a partida quando o jogador muda de aplicativo ou aba.
+function pauseForInterruption() {
+  if (running && !paused && !gameOverFlag) togglePause();
+}
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden && running && !paused && !gameOverFlag) togglePause();
+  if (document.hidden) pauseForInterruption();
 });
+// Desktop app switches and window focus loss may not hide the document.
+window.addEventListener('blur', pauseForInterruption);
 
 canvas.addEventListener('touchstart', (e) => {
   activeSwipe = null;
