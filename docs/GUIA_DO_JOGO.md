@@ -27,6 +27,8 @@ Você controla um carro em uma pista de 3 faixas. Carros adversários aparecem v
 | Mudar de faixa | `←` `→` ou `A` `D` | Arrastar (swipe) para os lados, ou botões ◀ ▶ |
 | Pausar/continuar | `Espaço` | Botão ⏸ / ▶ (ação atual) |
 
+Com foco nos controles da corrida, as setas e A/D continuam dirigindo; Espaço ativa o botão focado. As teclas do seletor de dificuldade mantêm o comportamento nativo.
+
 **Objetivo:** desvie dos carros o máximo de tempo possível e colete estrelas para aumentar sua pontuação.
 
 ## 🚀 Como executar
