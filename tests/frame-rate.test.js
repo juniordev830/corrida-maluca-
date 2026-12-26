@@ -5,8 +5,8 @@ const fs = require('node:fs');
 function simulate(hz) {
   const elements = {};
   const context = new Proxy({}, {get: (_, key) => key === 'createLinearGradient' ? () => ({addColorStop(){}}) : () => {}});
-  const element = id => elements[id] ||= {textContent: '', style: {}, addEventListener(){}, focus(){}, getContext: () => context, parentElement: {getBoundingClientRect: () => ({})}};
-  const sandbox = {document: {getElementById: element, addEventListener(){}}, window: {localStorage: {getItem: () => null}}, requestAnimationFrame(){}, setTimeout(){}};
+  const element = id => elements[id] ||= {textContent: '', style: {}, setAttribute(){}, addEventListener(){}, focus(){}, getContext: () => context, parentElement: {getBoundingClientRect: () => ({})}};
+  const sandbox = {document: {getElementById: element, addEventListener(){}}, window: {addEventListener(){}, localStorage: {getItem: () => null}}, requestAnimationFrame(){}, setTimeout(){}};
   vm.createContext(sandbox);
   vm.runInContext(fs.readFileSync('game.js', 'utf8'), sandbox);
   vm.runInContext('startGame()', sandbox);

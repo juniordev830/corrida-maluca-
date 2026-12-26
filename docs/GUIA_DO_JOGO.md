@@ -14,24 +14,24 @@ Você controla um carro em uma pista de 3 faixas. Carros adversários aparecem v
 
 - Movimento fluido entre 3 faixas
 - Dificuldade progressiva (velocidade e frequência de obstáculos aumentam com a pontuação)
-- Sistema de pontuação com recorde salvo durante a sessão
+- Sistema de pontuação com recorde por dificuldade, salvo localmente quando disponível
 - Efeito de partículas ao coletar estrelas e ao colidir
 - Suporte a controles por teclado, toque (swipe) e botões na tela
-- Pausa/retomar a qualquer momento
-- 100% responsivo, sem necessidade de instalação
+- Pausa/retomar durante a corrida; perda de foco da janela ou aba oculta exige retomada explícita
+- Layout responsivo validado em quatro tamanhos simulados, sem necessidade de instalação
 
 ## 🕹️ Como jogar
 
 | Ação | Teclado | Toque |
 |---|---|---|
 | Mudar de faixa | `←` `→` ou `A` `D` | Arrastar (swipe) para os lados, ou botões ◀ ▶ |
-| Pausar/continuar | `Espaço` | Botão ⏸ |
+| Pausar/continuar | `Espaço` | Botão ⏸ / ▶ (ação atual) |
 
 **Objetivo:** desvie dos carros o máximo de tempo possível e colete estrelas para aumentar sua pontuação.
 
 ## 🚀 Como executar
 
-Não é necessário instalar nada — é um único arquivo HTML autocontido.
+Não é necessário instalar dependências para jogar; mantenha o HTML, CSS e JavaScript juntos.
 
 1. Baixe (ou clone) este repositório
 2. Abra o arquivo `jogo-corrida.html` diretamente no navegador
@@ -45,7 +45,7 @@ cd corrida-maluca-
 Ou, para rodar com um servidor local (opcional, útil para evitar restrições de alguns navegadores):
 
 ```bash
-python -m http.server 8000
+python -m http.server 8000 --bind 127.0.0.1
 # acesse http://localhost:8000/jogo-corrida.html
 ```
 
@@ -53,7 +53,9 @@ python -m http.server 8000
 
 ```
 .
-├── jogo-corrida.html   # jogo completo (HTML + CSS + JS em um único arquivo)
+├── jogo-corrida.html   # estrutura HTML
+├── game.js             # lógica e controles
+├── styles.css          # estilos responsivos
 └── README.md           # este arquivo
 ```
 
@@ -67,7 +69,7 @@ Nenhuma biblioteca ou framework externo é utilizado.
 
 ## 🎨 Personalização
 
-Algumas variáveis no topo do `<script>` podem ser ajustadas facilmente para alterar o comportamento do jogo:
+Algumas variáveis no arquivo `game.js` podem ser ajustadas facilmente para alterar o comportamento do jogo:
 
 - `baseSpeed` — velocidade inicial dos obstáculos
 - `LANES` — número de faixas da pista
@@ -79,13 +81,13 @@ Algumas variáveis no topo do `<script>` podem ser ajustadas facilmente para alt
 - [ ] Sistema de vidas em vez de game over instantâneo
 - [ ] Power-ups (escudo, imã de estrelas, redução de velocidade)
 - [ ] Efeitos sonoros e música de fundo
-- [ ] Persistência do recorde entre sessões (ex: `localStorage` ao rodar fora de ambientes restritos)
+- [x] Persistência do recorde entre sessões quando o armazenamento local está disponível
 - [ ] Modo noturno / temas visuais alternativos
 - [ ] Ranking online
 
 ## 📄 Licença
 
-Este projeto está disponível livremente para uso, modificação e distribuição. Sinta-se à vontade para adaptar como quiser.
+Este projeto está disponível livremente para uso, modificação e distribuição. Sinta-se à vontade para adaptar como quiser. Não há arquivo de licença formal nem verificação dos direitos de distribuição comercial; confirme os termos com o proprietário antes de distribuir, conforme o README.
 
 ---
 
