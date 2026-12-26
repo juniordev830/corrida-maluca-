@@ -43,6 +43,11 @@ const assert = require('node:assert/strict');
       assert.equal(await page.evaluate(() => document.activeElement.id), 'canvas');
       if (size.width < 600 || size.touch) {
         await page.locator('#btnRight').tap();
+        // Both inputs remain available when the touch button retains focus.
+        await page.locator('#btnRight').focus();
+        await page.keyboard.press('ArrowRight');
+        assert.equal(await page.evaluate(() => player.lane), 2);
+        await page.keyboard.press('ArrowLeft');
       } else {
         await page.keyboard.press('ArrowRight');
       }

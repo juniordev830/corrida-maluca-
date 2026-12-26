@@ -465,10 +465,12 @@ document.addEventListener('keydown', (e) => {
     return;
   }
 
-  // Do not hijack arrow keys while a form control is focused.
-  // This also preserves native keyboard interaction with the difficulty selector.
+  // The steering and pause buttons can retain focus after touch or keyboard
+  // activation. Keep steering shortcuts available there, while Space still
+  // activates the focused button normally. Preserve other form interactions.
+  const gameControl = ['btnLeft', 'btnRight', 'btnPause'].includes(e.target?.id);
   const interactive = ['BUTTON', 'SELECT', 'INPUT', 'TEXTAREA'].includes(e.target?.tagName);
-  if (interactive || e.altKey || e.ctrlKey || e.metaKey) return;
+  if ((interactive && !gameControl) || e.altKey || e.ctrlKey || e.metaKey) return;
 
   // Ignore steering while the start/game-over overlay is visible or the game is paused.
   if (!running || paused || gameOverFlag) return;

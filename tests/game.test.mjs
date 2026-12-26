@@ -317,3 +317,25 @@ test('botões indicam a disponibilidade e o estado da corrida', () => {
   assert.equal(element('btnPause').disabled, true);
   assert.equal(element('btnLeft').disabled, true);
 });
+
+test('teclado continua dirigindo após o foco passar para um botão de movimento', () => {
+  const { game, click, keydown } = createGame();
+  game.startGame();
+  click('btnRight');
+  assert.equal(game.getLane(), 2);
+  let prevented = false;
+  keydown({ code: 'ArrowLeft', target: { id: 'btnRight', tagName: 'BUTTON' }, preventDefault() { prevented = true; } });
+  assert.equal(game.getLane(), 1);
+  assert.equal(prevented, true);
+  keydown({ code: 'KeyA', target: { id: 'btnPause', tagName: 'BUTTON' }, preventDefault() {} });
+  assert.equal(game.getLane(), 0);
+  prevented = false;
+  keydown({ code: 'ArrowRight', target: { id: 'difficulty', tagName: 'SELECT' }, preventDefault() { prevented = true; } });
+  assert.equal(game.getLane(), 0);
+  assert.equal(prevented, false);
+  keydown({ code: 'ArrowRight', ctrlKey: true, target: { id: 'btnLeft', tagName: 'BUTTON' }, preventDefault() {} });
+  assert.equal(game.getLane(), 0);
+  click('btnPause');
+  keydown({ code: 'ArrowRight', target: { id: 'btnPause', tagName: 'BUTTON' }, preventDefault() {} });
+  assert.equal(game.getLane(), 0);
+});
