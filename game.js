@@ -401,6 +401,7 @@ function startGame() {
   syncControls();
   document.getElementById('overlay').style.display = 'none';
   document.getElementById('score').textContent = 0;
+  document.getElementById('gameStatus').textContent = 'Corrida iniciada.';
   canvas.focus();
 }
 
@@ -419,6 +420,7 @@ function endGame() {
   }
   document.getElementById('highScore').textContent = highScore;
   document.getElementById('score').textContent = finalScore;
+  document.getElementById('gameStatus').textContent = 'Corrida encerrada. Pontuação final: ' + finalScore + '.';
   setTimeout(() => {
     document.getElementById('overlayTitle').textContent = 'Bateu! 💥';
     document.getElementById('overlayText').textContent = 'Pontuação final: ' + finalScore + '. Toque em jogar de novo para tentar bater o recorde!';
@@ -441,8 +443,10 @@ function togglePause() {
     document.getElementById('overlayTitle').textContent = 'Pausado';
     document.getElementById('overlayText').textContent = 'Toque em continuar para voltar à corrida.';
     document.getElementById('startBtn').textContent = 'Continuar';
+    document.getElementById('gameStatus').textContent = 'Corrida pausada.';
     document.getElementById('startBtn').focus();
   } else {
+    document.getElementById('gameStatus').textContent = 'Corrida retomada.';
     canvas.focus();
   }
 }
@@ -456,6 +460,18 @@ document.getElementById('startBtn').addEventListener('click', () => {
 });
 
 document.addEventListener('keydown', (e) => {
+  // Escape works even after the pause overlay moves focus to its button,
+  // but must not override a form control's native keyboard interactions.
+  if (e.code === 'Escape') {
+    const gameButton = ['startBtn', 'btnLeft', 'btnRight', 'btnPause'].includes(e.target?.id);
+    const interactive = ['BUTTON', 'SELECT', 'INPUT', 'TEXTAREA'].includes(e.target?.tagName);
+    if (running && !gameOverFlag && (!interactive || gameButton) &&
+        !e.altKey && !e.ctrlKey && !e.metaKey && !e.defaultPrevented) {
+      e.preventDefault();
+      if (!e.repeat) togglePause();
+    }
+    return;
+  }
   if (e.code === 'Space') {
     const interactive = ['BUTTON', 'SELECT', 'INPUT', 'TEXTAREA'].includes(e.target?.tagName);
     if (running && !gameOverFlag && !interactive && !e.altKey && !e.ctrlKey && !e.metaKey) {

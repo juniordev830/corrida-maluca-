@@ -19,16 +19,19 @@ flowchart TD
     D("Loop, movimento e colisões<br/>loop e update em game.js")
     E("Desenho da corrida<br/>draw em game.js")
     F("Recorde por dificuldade<br/>localStorage")
+    G("Estado acessível<br/>gameStatus")
     A -->|"carrega"| B
     A -->|"inicializa"| C
     C -->|"controla"| D
     D -->|"fornece estado para"| E
+    C -->|"anuncia início, pausa e retomada"| G
+    D -->|"anuncia resultado final"| G
     D -->|"relê e salva o máximo ao terminar em"| F
   end
   classDef card fill:#f1f3ff,stroke:#8b80ad,color:#222440
   classDef output fill:#e6f4ea,stroke:#82a993,color:#20362b
   class A,B,C,D,E card
-  class F output
+  class F,G output
   style MAPA fill:#e4e8fb,stroke:#9b8cba,color:#232642
 ```
 
@@ -37,7 +40,7 @@ flowchart TD
 - Desvie dos carros adversários mudando de faixa.
 - Colete estrelas para aumentar a pontuação.
 - Tente sobreviver enquanto a velocidade e a dificuldade aumentam.
-- Use as setas ou A/D para mudar de faixa e Espaço para pausar; em telas sensíveis ao toque, use os controles na tela ou deslize um dedo na pista. Um gesto cancelado ou interrompido pela pausa não muda de faixa. Segurar Espaço não alterna a pausa repetidamente; solte a tecla e pressione outra vez para continuar. Ocultar a aba ou perder o foco da janela pausa a corrida sem avançar a simulação; voltar não retoma automaticamente. Os botões de mudança de faixa ficam inativos durante a pausa e antes/depois da corrida. O controle de pausa anuncia e mostra a ação disponível. Em telas baixas na horizontal, a pista e os controles ficam lado a lado para que os botões não sejam cortados. Ao iniciar ou continuar, o foco volta à pista para que o teclado funcione sem clique extra. Setas e A/D também funcionam com foco nos três botões da corrida, permitindo alternar toque e teclado; Espaço mantém a ativação nativa do botão focado. O recorde é relido antes da gravação e registros malformados são rejeitados; gravações exatamente simultâneas em abas diferentes não são uma transação.
+- Use as setas ou A/D para mudar de faixa e Espaço ou Esc para pausar e retomar; em telas sensíveis ao toque, use os controles na tela ou deslize um dedo na pista. Um gesto cancelado ou interrompido pela pausa não muda de faixa. Segurar Espaço não alterna a pausa repetidamente; solte a tecla e pressione outra vez para continuar. Ocultar a aba ou perder o foco da janela pausa a corrida sem avançar a simulação; voltar não retoma automaticamente. Os botões de mudança de faixa ficam inativos durante a pausa e antes/depois da corrida. O controle de pausa anuncia e mostra a ação disponível. Em telas baixas na horizontal, a pista e os controles ficam lado a lado para que os botões não sejam cortados. Ao iniciar ou continuar, o foco volta à pista para que o teclado funcione sem clique extra. Setas e A/D também funcionam com foco nos três botões da corrida, permitindo alternar toque e teclado; Espaço mantém a ativação nativa do botão focado. Esc funciona também com foco nos botões da corrida, inclusive Continuar, sem interferir no seletor de dificuldade nem repetir enquanto pressionado. A região de status anuncia início, pausa, retomada e pontuação final sem anunciar cada quadro; isso não torna a pista visual totalmente jogável por leitores de tela. O recorde é relido antes da gravação e registros malformados são rejeitados; gravações exatamente simultâneas em abas diferentes não são uma transação.
 
 ## Executar localmente
 

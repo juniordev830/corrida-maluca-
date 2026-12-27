@@ -25,9 +25,9 @@ Você controla um carro em uma pista de 3 faixas. Carros adversários aparecem v
 | Ação | Teclado | Toque |
 |---|---|---|
 | Mudar de faixa | `←` `→` ou `A` `D` | Arrastar (swipe) para os lados, ou botões ◀ ▶ |
-| Pausar/continuar | `Espaço` | Botão ⏸ / ▶ (ação atual) |
+| Pausar/continuar | `Espaço` ou `Esc` | Botão ⏸ / ▶ (ação atual) |
 
-Com foco nos controles da corrida, as setas e A/D continuam dirigindo; Espaço ativa o botão focado. As teclas do seletor de dificuldade mantêm o comportamento nativo.
+Com foco nos controles da corrida, as setas e A/D continuam dirigindo; Espaço ativa o botão focado. Esc pausa ou retoma mesmo com foco em Continuar, sem repetição automática. As teclas do seletor de dificuldade mantêm o comportamento nativo. Uma região de status informa as transições e a pontuação final sem atualizações por quadro. O jogo ainda depende da visualização da pista.
 
 **Objetivo:** desvie dos carros o máximo de tempo possível e colete estrelas para aumentar sua pontuação.
 

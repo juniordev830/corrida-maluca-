@@ -19,6 +19,8 @@
   </div>
   <canvas id="canvas" width="480" height="640" tabindex="0" role="img" aria-label="Pista do jogo Corrida Maluca, com três faixas, carros e obstáculos. Use os botões de movimento ou o teclado para jogar.">Seu navegador não suporta Canvas. Use um navegador atualizado para jogar Corrida Maluca.</canvas>
 
+  <p id="gameStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
   <div id="overlay">
     <h2 id="overlayTitle">Pronto para correr?</h2>
     <p id="overlayText">Desvie dos carros, cones, barreiras e buracos! Pegue estrelas e use as setas, os botões ou deslize o dedo para mudar de faixa.</p>
@@ -33,7 +35,7 @@
   </div>
 </div>
 
-<div id="controls">Setas ← → (ou A/D) para mudar de pista &nbsp;|&nbsp; Espaço para pausar</div>
+<div id="controls">Setas ← → (ou A/D) para mudar de pista &nbsp;|&nbsp; Espaço ou Esc para pausar</div>
 
 <div id="touchControls">
   <button id="btnLeft" disabled aria-label="Mover para a esquerda">◀</button>

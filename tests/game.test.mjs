@@ -339,3 +339,44 @@ test('teclado continua dirigindo após o foco passar para um botão de movimento
   keydown({ code: 'ArrowRight', target: { id: 'btnPause', tagName: 'BUTTON' }, preventDefault() {} });
   assert.equal(game.getLane(), 0);
 });
+
+test('Escape pausa e retoma a corrida sem repetir ou interferir no seletor', () => {
+  const { game, keydown, element } = createGame();
+  let prevented = false;
+  const press = (target, extras = {}) => {
+    prevented = false;
+    keydown({ code: 'Escape', target, preventDefault() { prevented = true; }, ...extras });
+    return prevented;
+  };
+  const track = { id: 'canvas', tagName: 'CANVAS' };
+  assert.equal(press(track), false);
+  game.startGame();
+  assert.equal(press(track), true);
+  assert.equal(game.isPaused(), true);
+  assert.equal(element('startBtn').focused, true);
+  assert.equal(press({ id: 'startBtn', tagName: 'BUTTON' }, { repeat: true }), true);
+  assert.equal(game.isPaused(), true);
+  assert.equal(press({ id: 'startBtn', tagName: 'BUTTON' }, { ctrlKey: true }), false);
+  assert.equal(press({ id: 'difficulty', tagName: 'SELECT' }), false);
+  assert.equal(game.isPaused(), true);
+  assert.equal(press({ id: 'startBtn', tagName: 'BUTTON' }), true);
+  assert.equal(game.isPaused(), false);
+  assert.equal(element('canvas').focused, true);
+  game.endGame();
+  assert.equal(press(track), false);
+});
+
+test('mensagens acessíveis mudam somente nas transições e incluem a pontuação final', () => {
+  const { game, click, element, blur } = createGame();
+  game.startGame();
+  assert.equal(element('gameStatus').textContent, 'Corrida iniciada.');
+  for (let i = 0; i < 12; i++) game.update();
+  assert.equal(element('gameStatus').textContent, 'Corrida iniciada.');
+  blur();
+  assert.equal(element('gameStatus').textContent, 'Corrida pausada.');
+  click('startBtn');
+  assert.equal(element('gameStatus').textContent, 'Corrida retomada.');
+  game.setScore(42.9);
+  game.endGame();
+  assert.equal(element('gameStatus').textContent, 'Corrida encerrada. Pontuação final: 42.');
+});
