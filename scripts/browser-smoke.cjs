@@ -1,5 +1,41 @@
 const { chromium } = require('playwright-core');
 const assert = require('node:assert/strict');
+
+// Check the actual rendered palette, including every gradient stop, rather
+// than relying on a translucent text shadow against moving canvas artwork.
+async function checkTextContrast(locator) {
+  const styles = await locator.evaluate(el => {
+    const style = getComputedStyle(el);
+    return { foreground: style.color, background: style.backgroundColor, image: style.backgroundImage };
+  });
+  const rgb = value => {
+    const match = /^rgb\((\d+), (\d+), (\d+)\)$/.exec(value);
+    assert.ok(match, `Expected opaque RGB color, got ${value}`);
+    return match.slice(1).map(Number);
+  };
+  const luminance = value => rgb(value).map(v => {
+    const c = v / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  }).reduce((sum, value, i) => sum + value * [0.2126, 0.7152, 0.0722][i], 0);
+  const backgrounds = styles.image === 'none' ? [styles.background] : styles.image.match(/rgba?\([^)]*\)/g);
+  assert.ok(backgrounds?.length, 'Expected explicit background colors');
+  for (const background of backgrounds) {
+    const a = luminance(styles.foreground);
+    const b = luminance(background);
+    const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    assert.ok(ratio >= 4.5, `Text contrast ${ratio.toFixed(2)}:1 is below 4.5:1 (${styles.foreground} on ${background})`);
+  }
+}
+
+async function checkFocusRing(locator) {
+  const ring = await locator.evaluate(el => {
+    const style = getComputedStyle(el);
+    return { visible: el.matches(':focus-visible'), width: parseFloat(style.outlineWidth), style: style.outlineStyle };
+  });
+  assert.equal(ring.visible, true);
+  assert.ok(ring.width >= 3 && ring.style === 'solid', 'Expected explicit visible keyboard focus ring');
+}
+
 (async () => {
   const browser = await chromium.launch({executablePath: process.env.CHROME_BIN || '/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
   try {
@@ -16,6 +52,16 @@ const assert = require('node:assert/strict');
           assert.ok(box && box.x >= 0 && box.y >= 0 && box.x + box.width <= size.width && box.y + box.height <= size.height, `${id} not entirely visible in ${size.width}x${size.height}`);
         }
       }
+      await checkTextContrast(page.locator('#startBtn'));
+      for (const badge of await page.locator('#hud > span').all()) await checkTextContrast(badge);
+      await page.keyboard.press('Tab');
+      await page.keyboard.press('Tab');
+      // The canvas is first in DOM order, then the difficulty selector.
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'difficulty');
+      await checkFocusRing(page.locator('#difficulty'));
+      await page.keyboard.press('Tab');
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'startBtn');
+      await checkFocusRing(page.locator('#startBtn'));
       assert.equal(await page.locator('#btnLeft').isDisabled(), true);
       assert.equal(await page.locator('#btnPause').isDisabled(), true);
       await page.selectOption('#difficulty','desafio');
@@ -27,6 +73,7 @@ const assert = require('node:assert/strict');
       await page.keyboard.press('Escape');
       assert.equal(await page.evaluate(() => paused), true);
       assert.equal(await status.textContent(), 'Corrida pausada.');
+      await checkFocusRing(page.locator('#startBtn'));
       assert.equal(await page.evaluate(() => document.activeElement.id), 'startBtn');
       await page.keyboard.press('Escape');
       assert.equal(await page.evaluate(() => paused), false);

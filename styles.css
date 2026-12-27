@@ -48,9 +48,17 @@
     font-size: 1.3rem;
     font-weight: bold;
     color: #fff;
-    text-shadow: 2px 2px 3px rgba(0,0,0,0.4);
+    gap: 4px;
     z-index: 10;
     pointer-events: none;
+  }
+
+  /* Opaque badges stay legible above cars, stars and changing track colors. */
+  #hud > span {
+    background: #17233e;
+    border-radius: 8px;
+    padding: 4px 8px;
+    overflow-wrap: anywhere;
   }
 
   .sr-only {
@@ -118,10 +126,22 @@
     border: none;
     border-radius: 30px;
     background: linear-gradient(180deg, #ff9a56, #ff6b6b);
-    color: #fff;
+    color: #17233e;
     cursor: pointer;
     box-shadow: 0 4px 0 #c0392b;
     transition: transform 0.1s;
+  }
+
+  /* Two-color keyboard indicator is visible on both light and dark surfaces. */
+  button:focus-visible, select:focus-visible {
+    outline: 3px solid #ffe66d;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px #17233e;
+  }
+
+  canvas:focus-visible {
+    outline: 3px solid #ffe66d;
+    outline-offset: -6px;
   }
 
   button:active {
@@ -191,6 +211,14 @@
     max-height: none;
     border-width: 4px;
   }
+
+  #hud {
+    left: 6px;
+    right: 6px;
+    top: 6px;
+    font-size: clamp(0.9rem, 4.2vw, 1.3rem);
+  }
+  #hud > span { padding: 4px 6px; }
 
   #overlay { padding: 12px; }
   #overlay h2 { font-size: 1.55rem; }
