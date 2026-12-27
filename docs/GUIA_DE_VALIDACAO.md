@@ -12,7 +12,7 @@ Abrir `http://localhost:8000/jogo-corrida.html`. Também é possível abrir o HT
 
 ## Testes manuais
 
-1. Confirmar movimento por setas e A/D e pausa por Espaço.
+1. Confirmar movimento por setas e A/D e pausa/retomada por Espaço e Esc, inclusive com foco em Continuar; conferir região de status e pontuação final, sem anúncios por quadro.
 2. Testar colisão com carros, coleta de estrelas, pontuação e aumento de velocidade.
 3. Repetir em viewport de celular: botões de toque devem responder sem rolagem indevida; após tocar um botão, use setas e A/D sem precisar mudar o foco novamente. Espaço deve preservar a ativação do botão focado.
 4. Alternar de aba ou janela e retornar: conferir pausa, tempo e estado da partida. A retomada deve ser explícita; verificar rótulo, símbolo e disponibilidade dos botões antes, durante e após a corrida.
