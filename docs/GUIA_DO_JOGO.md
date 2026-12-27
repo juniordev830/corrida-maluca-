@@ -27,7 +27,7 @@ Você controla um carro em uma pista de 3 faixas. Carros adversários aparecem v
 | Mudar de faixa | `←` `→` ou `A` `D` | Arrastar (swipe) para os lados, ou botões ◀ ▶ |
 | Pausar/continuar | `Espaço` ou `Esc` | Botão ⏸ / ▶ (ação atual) |
 
-Com foco nos controles da corrida, as setas e A/D continuam dirigindo; Espaço ativa o botão focado. Esc pausa ou retoma mesmo com foco em Continuar, sem repetição automática. As teclas do seletor de dificuldade mantêm o comportamento nativo. Uma região de status informa as transições e a pontuação final sem atualizações por quadro. O jogo ainda depende da visualização da pista.
+Com foco nos controles da corrida, as setas e A/D continuam dirigindo; Espaço ativa o botão focado. Esc pausa ou retoma mesmo com foco em Continuar, sem repetição automática. As teclas do seletor de dificuldade mantêm o comportamento nativo. Uma região de status informa as transições e a pontuação final sem atualizações por quadro. O placar utiliza fundo opaco e o botão principal usa texto escuro para manter contraste; o foco por teclado tem contorno explícito. O jogo ainda depende da visualização da pista.
 
 **Objetivo:** desvie dos carros o máximo de tempo possível e colete estrelas para aumentar sua pontuação.
 
@@ -89,7 +89,7 @@ Algumas variáveis no arquivo `game.js` podem ser ajustadas facilmente para alte
 
 ## 📄 Licença
 
-Este projeto está disponível livremente para uso, modificação e distribuição. Sinta-se à vontade para adaptar como quiser. Não há arquivo de licença formal nem verificação dos direitos de distribuição comercial; confirme os termos com o proprietário antes de distribuir, conforme o README.
+Não há arquivo de licença formal nem verificação dos direitos de distribuição comercial; confirme os termos com o proprietário antes de adaptar ou distribuir, conforme o README.
 
 ---
 
